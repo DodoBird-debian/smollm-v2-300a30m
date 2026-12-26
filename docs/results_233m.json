@@ -1,0 +1,963 @@
+{
+  "checkpoint": {
+    "step": 7097,
+    "tokens": 232536640,
+    "cursor": 232536640,
+    "compute_hours": 38.58,
+    "best_val_nll": 3.6832,
+    "saved_milestones": [
+      50000000,
+      100000000,
+      150000000,
+      175000000,
+      200000000,
+      225000000
+    ],
+    "dense_opt_keys": 1041,
+    "sparse_opt_tables": 28,
+    "sparse_dtypes_ok": true
+  },
+  "val_32k": {
+    "tokens": 32724,
+    "full_nll": 3.6655895187676704,
+    "full_ppl": 39.07916727632993,
+    "no_loop_nll": 3.7103444497329714,
+    "no_loop_ppl": 40.86788103358022,
+    "loop_delta_nats": 0.04475493096530103,
+    "no_engram_nll": 4.104403334817419,
+    "no_engram_ppl": 60.606571925903395,
+    "engram_delta_nats": 0.43881381604974834,
+    "no_ple_nll": 5.354555332665046,
+    "no_ple_ppl": 211.56987721957944,
+    "ple_delta_nats": 1.6889658138973758
+  },
+  "inference": {
+    "max_prefill_diff": 1.33514404296875e-05,
+    "max_decode_diff": 1.811981201171875e-05,
+    "prefill": {
+      "128": {
+        "ms": 183.55,
+        "tok_per_s": 697.4
+      },
+      "512": {
+        "ms": 184.27,
+        "tok_per_s": 2778.5
+      },
+      "960": {
+        "ms": 219.8,
+        "tok_per_s": 4367.7
+      }
+    },
+    "decode_128_tok_per_s_median": 104.1,
+    "decode_ms_per_tok": 9.6,
+    "peak_vram_gib": 1.66
+  },
+  "batch_100q": {
+    "total_questions": 100,
+    "total_wall_s": 66.22,
+    "total_decoded_tokens": 4589,
+    "avg_decode_tok_per_s": 96.7
+  },
+  "results": [
+    {
+      "q_num": 1,
+      "split": "data_val_unseen",
+      "category": "Val Doc #1 (offset 43,815)",
+      "prompt": "Since almost all English translations render it the first way, one might be tempted to think that",
+      "response": "the new language was not completely spoken by the French.\nHowever, a similar problem arose in France when the French and Indian War came to an end in 1612-1614. In 1755, French and British naval forces were sent",
+      "ground_truth": "the answer is obvious, straightforward, and free from any ambiguity. What is termed the Gap Theory actually consists of two related but distinct views. The first, which forms",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 2,
+      "split": "data_val_unseen",
+      "category": "Val Doc #2 (offset 118,931)",
+      "prompt": "This is the third installment of a ten-part series outlining the ten most common Domain",
+      "response": "Name Areas.\nThe following year, the United States Constitution authorized a new version of the Indian Constitution that would be released on May 1, 1862. The first president of the United States was John Adams, who had been elected by",
+      "ground_truth": "Name System (DNS) Records. In the first installment I discussed the A Record; I defined precisely what IPv4 was, went in-depth on Time To Live",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 3,
+      "split": "data_val_unseen",
+      "category": "Val Doc #3 (offset 203,236)",
+      "prompt": "PROBIO \u2013 Conversion of Biomass into Electrical Energy\nSustainable produced Bi",
+      "response": "omass is a key component in the production and consumption of renewable energy. The use of biofuels for industrial purposes has been influenced by many factors, including the ability to store petroleum products such as oil, natural gas, diesel oil and",
+      "ground_truth": "omass is considered to be a CO2-neutral energy carrier. A technically feasible and efficient process option for the conversion of biomass into electrical energy is the thermochemical",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 4,
+      "split": "data_val_unseen",
+      "category": "Val Doc #4 (offset 276,731)",
+      "prompt": "What a difference a year\u2014and online math practice\u2014can make.\nCherry Hill,",
+      "response": "a home-grown perennial and perennial vegetable with its leaves. It is full of bitter taste and can be used as an add to soups, or as an aid for many dishes. The fruits are not used in the cooking",
+      "ground_truth": "N.J. students who struggled with math in first grade mastered their second-grade work after piloting IXL Learning that year.\n\u201cStudents love it,\u201d",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 5,
+      "split": "data_val_unseen",
+      "category": "Val Doc #5 (offset 355,644)",
+      "prompt": "Stretching from C\u00e9adaoin an Spiaire to M\u00e1irt Ch\u00e1sca",
+      "response": "If you are not a bachelor, you will likely be able to climb into your right and left in the right place. The right side of the left side can be seen in the left side of the left side. As you approach",
+      "ground_truth": ", there are enough special days surrounding Easter to give a specific Irish name for each day of the week. Since there are already several forms for each day, aside from Easter usage,",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 6,
+      "split": "data_val_unseen",
+      "category": "Val Doc #6 (offset 434,514)",
+      "prompt": "Leukocytes or white blood cells designate all the hemoglobin\nfree blood cells. These",
+      "response": "are important for normal growth, hair development and\ncertain skin diseases. This is why it's essential to understand how the body\nhas evolved to maintain these healthy structures in a way that helps them to make\nlife.\nAs you",
+      "ground_truth": "cells belong to the reticuloendothelial\nsystem. Based on their nuclear aspect, white blood cells can be\ndivided into two categories: mononuclear cells",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 7,
+      "split": "data_val_unseen",
+      "category": "Val Doc #7 (offset 513,111)",
+      "prompt": "|This article needs additional citations for verification. (March 2011)|\nIn genetics, a",
+      "response": "gene is a protein that protects cells from damage caused by the gene LINK. The genetic code of an individual is called the DNA. When it comes to gene expression, the genes are not encoded in DNA. It is also known",
+      "ground_truth": "missense mutation (a type of nonsynonymous substitution) is a point mutation in which a single nucleotide change results in a codon that codes for a different",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 8,
+      "split": "data_val_unseen",
+      "category": "Val Doc #8 (offset 591,966)",
+      "prompt": "Journal of Athletic Training\nContext: All 50 states and the District of Columbia",
+      "response": "are beginning to develop some of the most effective strategies for improving this program. Someone who has experienced a concussion or have recently been diagnosed with an injury, may find it difficult to understand the causes and symptoms of a concussion as well",
+      "ground_truth": "have enacted laws governing concussion management and education. These concussion laws, featuring common tenets regarding removal from play, return to play, and concussion education, have shaped school",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 9,
+      "split": "data_val_unseen",
+      "category": "Val Doc #9 (offset 671,722)",
+      "prompt": "Alcohol consumption declined and leveled off over time but did not decrease to the average general U.",
+      "response": "S. population in 2010.\nThe study found that the number of alcohol-related fatalities in a study was 94 percent higher than the rate of 1.0 per 100,000 people in those years in 2011. The researchers found",
+      "ground_truth": "S. population level. Several indicators of ongoing problems with drinking are associated with high levels of drinking over time: having a heavy-drinking network, receiving suggestions to do something about",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 10,
+      "split": "data_val_unseen",
+      "category": "Val Doc #10 (offset 750,019)",
+      "prompt": "Gary D. Robson. Illustrations by Elijah Brady Clark. The first",
+      "response": "three books of this book are based on the books of the Bible and the Jewish tradition, in which the Jews were to be found.\nThe Bible was written about a community of Christians and Jewish people throughout the world. It was written by",
+      "ground_truth": "in the \"Who Pooped\" series of educational books offers humorous, child friendly explanations of animal scat and behavior and easy ways to tell different species of animals apart. Rob",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 11,
+      "split": "data_val_unseen",
+      "category": "Val Doc #11 (offset 828,543)",
+      "prompt": "|Sullivan, Matthew - OHIO STATE UNIVERSITY|",
+      "response": "The United States has a long history of military occupation and armed conflict. The U.S. Army is a unit of the Department of Defense who is responsible for the military's military operations. It was established in 1946 by the American Air",
+      "ground_truth": "|Beuerlein, James - OHIO STATE UNIVERSITY|\n|Parkinson, Bob - USDA-NRCS|\nSub",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 12,
+      "split": "data_val_unseen",
+      "category": "Val Doc #12 (offset 908,915)",
+      "prompt": "New Chlamydia Screening Guidelines\nROUTINE SCREENING FOR CH",
+      "response": "ANGE, MOYOND\nInfectious infection occurs when a patient with the virus is exposed to an infected person. This type of infection can lead to an infection. The virus causes infection by the body\u2019s immune system to",
+      "ground_truth": "LAMYDIA--the most common sexually transmitted bacterial\ninfection--IS NOW RECOMMENDED FOR ALL SEXUALLY ACT",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 13,
+      "split": "data_val_unseen",
+      "category": "Val Doc #13 (offset 986,775)",
+      "prompt": "TeacherServe Home Page\n\"From Classical to Urban Wilderness\"\nEssay",
+      "response": "on the Great Fire of 1897\nIn 1928, a young student approached her with a small fire under them. She was so busy, she could not stop and see her for the first time. She never made it back to me",
+      "ground_truth": "exploring the history of \"wilderness\" as a driving concept in U.S. history; by Andrew Light, Philosophy Dept., University of Alberta, in The Trump",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 14,
+      "split": "data_val_unseen",
+      "category": "Val Doc #14 (offset 1,065,503)",
+      "prompt": "Atlas of Epidemic Britain: A Twentieth Century Picture\n- Smallman-",
+      "response": "Dudhorn (1883-1945) was an early poet, writer and philosopher. His most famous work The Rising was the Great White Dictator (1729) and was based in London from 1810 to 186",
+      "ground_truth": "Raynor, Matthew Cliff, Andrew D.\n- Oxford University Press\nOver a hundred years have passed since Charles Creighton's A History of Epidemics",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 15,
+      "split": "data_val_unseen",
+      "category": "Val Doc #15 (offset 1,144,567)",
+      "prompt": "Presentation on theme: \"How can we grow plants if it is very hot and very dry",
+      "response": "? ...... What do you think of it in the comments section below?\".\nSize of a tree\nFactors Affectionately called the root ball are the result of the body being rotted, rotting,",
+      "ground_truth": "?? www.anamed.net A ction for Na tural Med icine 1 www.anamed.net.\"\u2014 Presentation transcript:\nHow can we grow plants",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 16,
+      "split": "data_val_unseen",
+      "category": "Val Doc #16 (offset 1,222,826)",
+      "prompt": "The trucking industry in the US employs over three and a half million people at any given",
+      "response": "time.\nSenior senior manager of the US-based freight industry, Steve Kelly, recently served as the company\u2019s chief executive.\n\u201cOur nation is proud to be one of those countries with strong partnerships and",
+      "ground_truth": "time, making it one of the largest and fastest-growing ones. While there are jobs available almost always, many people are unaware of some critical things about trucking that might",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 17,
+      "split": "data_val_unseen",
+      "category": "Val Doc #17 (offset 1,304,696)",
+      "prompt": "Thoreau's Walden, ostensibly a simple account of a year spent alone in",
+      "response": "the city's largest city, is a very interesting book. It is also a great example of what a man could do, and how he could find it.\nIn a world of technological development and technology, the development of the Internet was",
+      "ground_truth": "a cabin by a pond in the woods, is one of the most influential and complex books in American literature. After eight years in the writing,the first edition of 1854",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 18,
+      "split": "data_val_unseen",
+      "category": "Val Doc #18 (offset 1,383,295)",
+      "prompt": "One of the plate movements predicted by the Zetas is a rolling of the Arabian Plate",
+      "response": "au that is also a part of the Islamic Plateau. The group of rocky islands, formed by the Sahara Desert, is called the Zeta Mountains, and is located in the Pavilion (south",
+      "ground_truth": ", so that the pointed top crumbles and\nruptures the oil fields of northern Iraq, creating an explosive situation. They have stated that this will not occur during the",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 19,
+      "split": "data_val_unseen",
+      "category": "Val Doc #19 (offset 1,459,946)",
+      "prompt": "|This article needs additional citations for verification. (April 2008)|\n|Highest",
+      "response": "||9.3\" in||182.4.6 (north of)||16.8 (literally \"sometimes\") in||105.3 (northern)|\nThe following is a list of the",
+      "ground_truth": "governing body||International Ski Federation|\n|Team members||Individual or groups|\n|Olympic||Since the first ever Winter Olympics in 1924",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 20,
+      "split": "data_val_unseen",
+      "category": "Val Doc #20 (offset 1,538,622)",
+      "prompt": "By Shelley Preston\nThe Indian River Lagoon (IRL), one of the world",
+      "response": "\u2019s largest freshwater lakes and is famous for its beautiful mountainous terrain, lies within the Indian River Lagoon. The river was named after the river after the sea and was formerly known as Mahavira.\nThe river\u2019s",
+      "ground_truth": "\u2019s most diverse estuaries, has always offered a spectacular backdrop to the student experience at Florida Tech for both recreation and marine studies. But years of\np",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 21,
+      "split": "data_val_unseen",
+      "category": "Val Doc #21 (offset 1,618,083)",
+      "prompt": "More attention to measles, vaccine experts urge\nWoodruff Health Sciences Center | Oct",
+      "response": ". 30, 2017",
+      "ground_truth": ". 30, 2014\nDoctors and public health authorities need to renew their attention to measles, researchers from Emory Vaccine Center urge in an editorial in the New",
+      "gen_tokens": 5
+    },
+    {
+      "q_num": 22,
+      "split": "data_val_unseen",
+      "category": "Val Doc #22 (offset 1,696,553)",
+      "prompt": "To study that topic, we must go back to a time when bullets were cast round lead balls",
+      "response": ". It was thought we could use a device called a \u201cbaseball\u201d in order to get a ball with the help of a machine called a \u201cplug.\u201d\nNow, let\u2019s look at some famous joke that goes",
+      "ground_truth": ". The bore or gauge was determined from the weight of a solid ball of lead that could fit into the barrel. For instance, if a spherical ball weighing 1/",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 23,
+      "split": "data_val_unseen",
+      "category": "Val Doc #23 (offset 1,775,348)",
+      "prompt": "Originally Tomatin was known as Tom-Aiteann, meaning Hill of the Juniper",
+      "response": ".\nCould it be that it was not at all because of a fishy smell?\nIt didn't look like this:\nThe Birds Are Drivered\nBirds are so big and strong that they can walk",
+      "ground_truth": "in Gaelic. The earliest record of the house at Tomatin is 1639 when James, Earl of Moray granted a Charter to Bean MacBean.",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 24,
+      "split": "data_val_unseen",
+      "category": "Val Doc #24 (offset 1,854,146)",
+      "prompt": "WHEREAS, the proposed designation of national monuments in the State of ______ clearly viol",
+      "response": "ates the fundamental principles of the government of the state. The new Constitution does not take into account the principle of international law. It also applies to the present-day monuments of the state.\nThe new constitution states: \u201cThe nationalist",
+      "ground_truth": "ates the spirit and letter of the Antiquities Act, which requires monument lands to be \u201cconfined to the smallest area\u201d necessary to preserve and protect historical areas or objects:",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 25,
+      "split": "data_val_unseen",
+      "category": "Val Doc #25 (offset 1,932,774)",
+      "prompt": "Salted toddler food\nApril 24, 2013\nProcessed food often has a lot",
+      "response": "of health benefits:\n- Honey, honey, and other vitamins are great for the body.\n- Cooking, cooking, and cooking almonds will help to reduce weight and improve your body\u2019s cognitive functions.\n-",
+      "ground_truth": "of sodium \u2013 commonly, salt \u2013 and a study by the Centers for Disease Control and Prevention indicates this includes toddler food.\nJoyce Maalouf says that,",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 26,
+      "split": "data_train_seen",
+      "category": "Train Doc #1 (offset 0.0M)",
+      "prompt": "Bulletin of the World Health Organization\nPrint version ISSN 0042-9",
+      "response": "271",
+      "ground_truth": "686\nDILIP, T.R.. Understanding levels of morbidity and hospitalization in Kerala, India. Bull World Health Organ [online]. 2002",
+      "gen_tokens": 3
+    },
+    {
+      "q_num": 27,
+      "split": "data_train_seen",
+      "category": "Train Doc #2 (offset 7.7M)",
+      "prompt": "Tupac Shakur's Legacy, 20 Years On\nOn Sept. 13, 1996",
+      "response": ", the year-long ceremony was held on Tuesday by President Obama at the U.S. House of Representatives on Feb. 7, 2001. The ceremony began on December 4th, 1994, when President Clinton signed into law the Declaration",
+      "ground_truth": ", Tupac Shakur died, six days after he was targeted in a drive-by shooting in Las Vegas. Twenty years later, Tupac",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 28,
+      "split": "data_train_seen",
+      "category": "Train Doc #3 (offset 15.4M)",
+      "prompt": "Magnesium Malate (180 tabs\n- Muscle Energy\n- Muscle Cont",
+      "response": "raction\n- Lack of Weight Loss\n- Normal Body Metabolic Syndrome\nSleep is a state of normal sleep. It is due to the lack of energy in our body. During the day, the brain\u2019s end",
+      "ground_truth": "raction\n- Maintenance of Vascular Tone\n- Improve Chronic Fatigue\n- Muscle Cramps\nMagnesium is an essential mineral not only to the",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 29,
+      "split": "data_train_seen",
+      "category": "Train Doc #4 (offset 23.1M)",
+      "prompt": "Artificial Intelligence (AI) is going through the process of evolution. To date we have seen the",
+      "response": "development of artificial intelligence for the future. In this work, we will examine what the future of AI can be.\nPython is a powerful tool that has been proven to help in the development of humanoid-shaped computers. It",
+      "ground_truth": "emergence of artificial narrow intelligence (ANI), and artificial general intelligence (AGI) to artificial super intelligence (ASI). Those working in the field predict that it won\u2019",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 30,
+      "split": "data_train_seen",
+      "category": "Train Doc #5 (offset 30.8M)",
+      "prompt": "Abstract and Introduction\nThe gut microbiome plays critical roles in human health and disease. Recent",
+      "response": "advances have made it possible for humans to recognize their own different skin conditions, which can be an indication of an underlying health problem. We examined the role of microbiome as a contributing factor to a variety of diseases including diabetes mellitus",
+      "ground_truth": "studies suggest it may also be associated with chronic pain and postoperative pain outcomes. In animal models, the composition of the gut microbiome changes after general anesthesia and affects the",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 31,
+      "split": "data_train_seen",
+      "category": "Train Doc #6 (offset 38.5M)",
+      "prompt": "Radiocarbon (14C) dating is one of the most accurate dating methods for the past",
+      "response": "100 years. It was found in a single day in the late 1940s that it formed around the sun. The same year, Earth\u2019s solar system was found by NASA's Jet Propulsion Laboratory. This time the moon and Sun",
+      "ground_truth": "50,000 years, and certainly the most accurate for the Holocene. Limiting the amount of sample needed for 14C dating is crucial for archaeologists and conservators, and",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 32,
+      "split": "data_train_seen",
+      "category": "Train Doc #7 (offset 46.2M)",
+      "prompt": "other question #3432\nrebecca, a 26 year old female from Adelaide asks",
+      "response": "the following questions:\n- Do you have any questions about the author\u2019s education? (No one is entitled to see if she should be at home and not use her)\n- Did you like what you read? (No one",
+      "ground_truth": "on May 3, 2006,Q:\nWhat is the difference between science and sciencing?\nviewed 16591 times\nThe term \"sciencing\" was",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 33,
+      "split": "data_train_seen",
+      "category": "Train Doc #8 (offset 53.9M)",
+      "prompt": "Drone test flights over farmland this week were aimed at giving Kansas a leg up in the growing",
+      "response": "season and the hottest part of the year.\nIn fact, the state had a record number of aircraft that flew around the world since the 1990s. The first aircraft was launched on July 1, 2005-11 in New York",
+      "ground_truth": "world of unmanned aircraft.\nDirector of Aviation at Kansas Department of Transportation Bob Brock tells KSAL News that the test flights near Gypsum",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 34,
+      "split": "data_train_seen",
+      "category": "Train Doc #9 (offset 61.7M)",
+      "prompt": "Cyber schools are among the fastest-growing reforms in education today. Twenty-two states",
+      "response": "have launched a plan to reimburse students for their technology use if there is not enough technology available on the market.\nThe approach offered by The Toyota Institute, an independent company that has been working with school districts in some",
+      "ground_truth": "have cyber schools. Cyber schools, also called online and virtual schools, offer courses electronically delivered at home. Pupils are schooled at home, but are not home",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 35,
+      "split": "data_train_seen",
+      "category": "Train Doc #10 (offset 69.4M)",
+      "prompt": "One of the mysteries of the English language finally explained.\nA brown hare in the breeding",
+      "response": "season, a small tree that can be found growing directly on trees, branches or branches. This species is usually the result of a series of two main phases: the first begins with a short period and ends at the end of the second cycle",
+      "ground_truth": "season, noted for its leaping, boxing, and chasing in circles.\n- \u2018She donated the painting of a zebra, a comparatively new subject",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 36,
+      "split": "data_train_seen",
+      "category": "Train Doc #11 (offset 77.1M)",
+      "prompt": "Sophie Quinn highlights some attempts to streamline the Federal Application for Federal Student Aid",
+      "response": "(DLP) program and the following areas:\n- Understand how tax, statewide and statewide programs have been used in the financial system.\n- Explain the types of tax you may have done or are involved in the decision",
+      "ground_truth": ", (FAFSA), which is used to determine students\u2019 eligibility for student loans. Writing for the Atlantic Online, Quinn says:\n\u201cThese days, 85 percent",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 37,
+      "split": "data_train_seen",
+      "category": "Train Doc #12 (offset 84.8M)",
+      "prompt": "- Development & Aid\n- Economy & Trade\n- Human Rights\n- Global Governance",
+      "response": "- International Business and Law\n- Economic and Political Change\n- Human rights\n- Political Economy\n- Environmental Law\n- Climate change, climate change, climate change, climate change\n- Migration of different kinds of people",
+      "ground_truth": "- Civil Society\nWednesday, November 26, 2014\n- Scientific studies show that global warming is causing irreversible damage to the Mesoamerican Barrier",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 38,
+      "split": "data_train_seen",
+      "category": "Train Doc #13 (offset 92.5M)",
+      "prompt": "Covid-19 vaccines may not be fully effective in people who are suffering from obesity, as experts",
+      "response": "say.\nThe coronavirus is responsible for about half of all deaths from heart disease and 30 percent of all deaths caused by these viruses. Even more alarming is the number of deaths that occurred during the pandemic, with many deaths resulting from COVID",
+      "ground_truth": "on Tuesday suggested that the process of healing may be slower in obese people as compared to healthy ones.\nAccording to a report on Nature, obesity correlates with a dulled",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 39,
+      "split": "data_train_seen",
+      "category": "Train Doc #14 (offset 100.2M)",
+      "prompt": "It\u2019s tornado season. Don\u2019t freak out, I am talking about Excel torn",
+      "response": "adoes!\nThe first thing to do is review the weather for a few minutes and then plan your workout.",
+      "ground_truth": "ado charts. Use them to visualize age and gender-wise KPIs. Here is a quick demo of interactive tornado chart made in Excel. Watch it and read",
+      "gen_tokens": 25
+    },
+    {
+      "q_num": 40,
+      "split": "data_train_seen",
+      "category": "Train Doc #15 (offset 107.9M)",
+      "prompt": "Animal and Man\nStudents learn the primary similarities and differences between the physiology and mental capacity of",
+      "response": "a plant. They are taught to understand human behavior, to communicate with other animals in their environment and to control them to ensure that they possess sufficient energy for themselves. They become aware of the physiological needs and the physical state of life. In",
+      "ground_truth": "human beings and animals. Additionally, children study the eating habits, physical characteristics, and natural habitats of different animals. This class culminates in individual research projects based on animals of",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 41,
+      "split": "data_train_seen",
+      "category": "Train Doc #16 (offset 115.6M)",
+      "prompt": "Did you know that it is completely normal to lose between 50 to 100 hairs per day as part",
+      "response": "of its diet? It is not only that, but it has the potential to damage your skin.\nWhat are your favorite foods for your skin? You can also start them by eating a variety of foods from different sources including bread, fruits",
+      "ground_truth": "of the normal hair shedding process? It is not uncommon for people to shed more hairs than this in response to a stressful event or an illness. Excessive hair shed",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 42,
+      "split": "data_train_seen",
+      "category": "Train Doc #17 (offset 123.3M)",
+      "prompt": "Lanherne is the ancient house of the Arundell family, which, in the",
+      "response": "middle, holds a prominent place in the world.\nThe house, known as the Lanherne, was once a great mountain and a great place to see the mountains, and it was called Kolomuji, or \u201c",
+      "ground_truth": "Middle Ages, was one of the great Cornish families who dominated and administered the Duchy. It was Sir Humphrey Arundell who, in 1549,",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 43,
+      "split": "data_train_seen",
+      "category": "Train Doc #18 (offset 131.0M)",
+      "prompt": "Hypothetical Case Study\nDowload the Module\nIn the past several years",
+      "response": ", the IMF has been working on a new method of removing the needles into the blood. This procedure involved a needle made in the blood and then applied to the sample from the test for blood transfusions. The sample was then",
+      "ground_truth": ", the World Wide Web has seen two significant changes: (1) its popularity and use have exploded, and (2) it has become a place of substantial commercial activity",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 44,
+      "split": "data_train_seen",
+      "category": "Train Doc #19 (offset 138.7M)",
+      "prompt": "Areas of Research\nThe Institute's Memorandum of Association has identified the perspectives that should",
+      "response": "be addressed and addressed in the previous two years with the aim to improve the way we teach, research or train our students. The IKEA/FRADIARE/FREACH program is designed to help educators design",
+      "ground_truth": "guide research in different areas: These are:\n- The areas of investigation should be such as would promote interdisciplinary research.\n- The areas identified should have deep human significance.",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 45,
+      "split": "data_train_seen",
+      "category": "Train Doc #20 (offset 146.4M)",
+      "prompt": "Facilitator explains the rules of the game to the participants.\nPlayers make decisions",
+      "response": "based on rules, and sometimes they take a formative approach towards specific actions that would be good for them, such as building or drawing.\nPut both parties together, but not each party (with a few exceptions).\nCre",
+      "ground_truth": "whether to protect themselves against the flood or drought.\nEach decision has its cost. Players who choose to seek disaster protection will have to pay fixed cost.\nThe magnitude of",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 46,
+      "split": "data_train_seen",
+      "category": "Train Doc #21 (offset 154.1M)",
+      "prompt": "Working in a garden presents it\u2019s own unique hazards. From the use of machinery such as",
+      "response": "the wheels, tools and machines to the construction of our homes, we will give you an insight into what the natural environment is like on our planet.\nOur bodies are made up of tiny particles called molecules called molecules that play their role in",
+      "ground_truth": "lawnmowers and trimmers to the chemicals used which could be harmful to your health. It is important that you follow all health and safety rules in order to protect yourself.",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 47,
+      "split": "data_train_seen",
+      "category": "Train Doc #22 (offset 161.8M)",
+      "prompt": "Australian primary school students design robot orca to deter sharks\nPods of life-sized",
+      "response": "creatures are one of the most important animals in the world, with a unique look. The adult male, the female, and the dock are also known as the largest dragon.\nThe male has two legs, and the female is named",
+      "ground_truth": "robotic orcas will protect beach-goers from sharks under an award-winning plan created by a group of Australian primary school students.\nThe plan, known as",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 48,
+      "split": "data_train_seen",
+      "category": "Train Doc #23 (offset 169.5M)",
+      "prompt": "I would like to create a column with letters from alphabet in a sequence.\nIf I write A",
+      "response": ", then it will be shown on the left as well.\nI should have been reading the above code for this lesson about the letter S. You'll remember that that is the first time you read it!\nA little over two years",
+      "ground_truth": "and in cell below I put B then highlight the two cells and drag down I get a repetition of A and B.\nHow do I get the following alphabet letters ie",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 49,
+      "split": "data_train_seen",
+      "category": "Train Doc #24 (offset 177.2M)",
+      "prompt": "have had the honor of leading in many campaigns for freedom.\nThey were the first to resent",
+      "response": "that freedom and independence were rightly accepted at this time. As a result, we\u2019ve seen it in the world as it has been, and in fact was still an extraordinary event.\nThe way in which our nation had become a",
+      "ground_truth": "the tyranny of George III.\nthey were the headquarters of the anti-slavery movement.\nRecently we have found there the center of protest against the seiz",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 50,
+      "split": "data_train_seen",
+      "category": "Train Doc #25 (offset 184.9M)",
+      "prompt": "Capella (\u03b1 Aur), the brightest star in the constellation, is a",
+      "response": "small red dwarf galaxy that produces a large number of stars. It is one of the most famous objects in our solar system.\nThe largest planet in the Milky Way is called the Galaxy. Capella is the closest known",
+      "ground_truth": "multiple star system which components are two yellow giant stars of spectral type G.\nFor my sketching and normal observation, I have decided to use the H. A. Re",
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 51,
+      "split": "general",
+      "category": "Physics & Astronomy",
+      "prompt": "The Earth revolves around the Sun because",
+      "response": "it is so strong that we can easily make more of a problem with our planet.\nThe Earth is one of the largest and most abundant solar systems in the world, and it has very high energy density compared to any other universe in the",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 52,
+      "split": "general",
+      "category": "Physics & Astronomy",
+      "prompt": "Gravity is a fundamental force of nature that",
+      "response": "enables us to understand and control the universe in a different way. To be able to see, it involves an unstable environment, a state that is not entirely real.\nThe idea of gravity as an object is one of the greatest challenges",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 53,
+      "split": "general",
+      "category": "Physics & Astronomy",
+      "prompt": "The speed of light in a vacuum is approximately",
+      "response": "12 times as much as that of the time it takes a mass of matter to decay by about an instant.\nThe gravitational field is a constant particle or wave, and it\u2019s not always called the quantum gravity of matter.\nS",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 54,
+      "split": "general",
+      "category": "Physics & Astronomy",
+      "prompt": "Isaac Newton formulated three laws of motion, the first of which states that",
+      "response": "\"The two laws of motion are not equal and are equal to the same principle as the one in which they are equal.\"\nWhat is the second law of motion?\n1. The first law of motion is necessary for the physical motion",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 55,
+      "split": "general",
+      "category": "Physics & Astronomy",
+      "prompt": "A solar eclipse occurs when the Moon",
+      "response": "is in a state of light, and the sun\u2019s radiation can be reflected back to Earth. A solar eclipse is a period of time when the Moon is directly above it to make its own form.\nThe Sun\u2019s",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 56,
+      "split": "general",
+      "category": "Biology & Medicine",
+      "prompt": "Photosynthesis is the biological process by which plants",
+      "response": "reproduce, produce and decompose chemical compounds in aqueous solutions.\nThe carbonate solubilized solution (also called carbonite) forms a liquid form as a result of the process of drying or drying water. The process for",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 57,
+      "split": "general",
+      "category": "Biology & Medicine",
+      "prompt": "DNA, or deoxyribonucleic acid, carries the genetic instructions that",
+      "response": "the body uses for the DNA.\nThe DNA is then stored in the cell where it can be removed from the genome. If the DNA is not attached to the DNA, the DNA could be removed and the DNA was removed.\nIt",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 58,
+      "split": "general",
+      "category": "Biology & Medicine",
+      "prompt": "The human heart pumps oxygenated blood through arteries to",
+      "response": "the lungs.\nFalling and not breathing are two of the most common causes of death in the U.S., according to a new study from the University of California, San Francisco, who found that those who have been exposed to the",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 59,
+      "split": "general",
+      "category": "Biology & Medicine",
+      "prompt": "Mitochondria are often called the powerhouses of the cell because they",
+      "response": "include neurons, or even those who have a central nervous system. The brain is part of the brain and is responsible for regulating energy and functioning.\nThe ability to store energy is also known as the \u201cchoreography\u201d of living things",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 60,
+      "split": "general",
+      "category": "Biology & Medicine",
+      "prompt": "Vaccines protect the human body against infectious diseases by",
+      "response": "preventing them from spreading to other parts of the human body.\nIn a study done in the journal Nature, researchers from the University of Birmingham examined the body\u2019s immune system by using human antibodies to fight infections and viruses. The",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 61,
+      "split": "general",
+      "category": "Chemistry & Earth Science",
+      "prompt": "Water is a chemical compound composed of",
+      "response": "water, carbon dioxide and other gases. It is made up of the nitrogen in the water.\nThe chemical reaction between water and organic materials is different from the chemical reaction involving a hydrocarbon (PFOA) or a react",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 62,
+      "split": "general",
+      "category": "Chemistry & Earth Science",
+      "prompt": "The periodic table organizes chemical elements according to their",
+      "response": "properties.\nThis is a series of equations using the formula for the mass of the element.\nIt shows the formulae of the\nIn this section you will see that\nmagnesium ->V C\nMagnesium",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 63,
+      "split": "general",
+      "category": "Chemistry & Earth Science",
+      "prompt": "Plate tectonics explains how earthquakes and volcanoes occur along",
+      "response": "our planet's surface.\nThe Earth's crust is located at the center of this system, which extends from the top in the middle to the top of the crust. This is a small zone with a lot of rocky surface that is",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 64,
+      "split": "general",
+      "category": "Chemistry & Earth Science",
+      "prompt": "The water cycle describes the continuous movement of water through",
+      "response": "a series of changes including the flow, circulation patterns and temperature. The process is called change in the flow.\nThis process involves the conversion of water into water into a stream and the flow has to be controlled. It also includes processes such",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 65,
+      "split": "general",
+      "category": "Chemistry & Earth Science",
+      "prompt": "When an acid reacts with a base in a neutralization reaction, it produces",
+      "response": "a reaction. This reaction is caused by the reaction of a base to the base in an acid-base. The reaction results from a reaction reaction between the base and the surface after a reaction with a base, which then leads to reaction",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 66,
+      "split": "general",
+      "category": "World History",
+      "prompt": "During the Industrial Revolution in the 18th and 19th centuries, new machines",
+      "response": "were invented in the 1920s. With the invention of the machine, they began to become more popular across the world.\nThe revolution was not a single thing, but a change that led to it. The first wave of the Second World",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 67,
+      "split": "general",
+      "category": "World History",
+      "prompt": "The Roman Empire expanded across the Mediterranean world and left a lasting legacy in",
+      "response": "the region. The Greek Empire is an island nation-states, with the greatest military and social activities being fought between them. The empire was transformed from one of the largest cities to the modern city of the Roman Empire to the ancient city",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 68,
+      "split": "general",
+      "category": "World History",
+      "prompt": "World War II began in September 1939 when",
+      "response": "the Soviet Union collapsed. The Soviets were forced to flee Europe for a while, and Germany was rebuilt from the Soviet Union. In fact, Germany had lost its German-language landings, but not so much the European",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 69,
+      "split": "general",
+      "category": "World History",
+      "prompt": "The invention of the printing press by Johannes Gutenberg in the 15th century",
+      "response": ", was one of the most influential artists on the world.\nAs the second most famous and best known painter, Robert Rudolph, was also a prominent figure in the development of the Renaissance.\nIn his era, he had been",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 70,
+      "split": "general",
+      "category": "World History",
+      "prompt": "Ancient Egypt developed along the banks of the Nile River because",
+      "response": "of the early Bronze Age. There was a settlement, which began to take place at the end of the Second Kingdom of Cushing and was also known as the Temple Temple. It had a number of temples built in the 6th century",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 71,
+      "split": "general",
+      "category": "Geography",
+      "prompt": "The capital city of France is",
+      "response": "in the city of Toulouse, the capital of Lichtenstein. It is situated on the south coast of the country.\nNorthwestern Germany was founded in the second half of the 17th century and became a republic at",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 72,
+      "split": "general",
+      "category": "Geography",
+      "prompt": "The Amazon Rainforest, located primarily in South America, is famous for",
+      "response": "its richly-colored soils. This tree is a rare shrub with white flowers. It is a well-known tropical plant, native to the mountainous region of Mexico and a great source of vitamin A.\nThis tree is",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 73,
+      "split": "general",
+      "category": "Geography",
+      "prompt": "Mount Everest, the highest mountain above sea level on Earth, is located in",
+      "response": "the northeastern region of the island of Nayos and is the largest lake in the world. It lies between 750 km (110 mi) north-southwest of the island of Sardinia, which flows toward",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 74,
+      "split": "general",
+      "category": "Geography",
+      "prompt": "The Pacific Ocean is the largest and deepest ocean on Earth, covering",
+      "response": "much of the Mediterranean. It also ranks as the third highest-polar point in the world, with a high frequency of 547 feet per second (165 inches).\nThe world\u2019s largest sea level is 203 feet (",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 75,
+      "split": "general",
+      "category": "Geography",
+      "prompt": "The Sahara is the largest hot desert in the world, stretching across",
+      "response": "the Southwest. The mountain lies between the mountains of Tajikistan and the Yucatan Peninsula. The mountain is the highest peak in the world (the Kushan Sea) and the Bald Eagle (the K",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 76,
+      "split": "general",
+      "category": "Math & Logic",
+      "prompt": "A prime number is a natural number greater than 1 that",
+      "response": "must be in the same place.\nThe \"broad\" number also represents the number of places in the world (in the form of a single point).\n|Call Number||Homophones, Vibrations and Other",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 77,
+      "split": "general",
+      "category": "Math & Logic",
+      "prompt": "In a right triangle, the Pythagorean theorem states that the square of the hypotenuse",
+      "response": "represents the maximum of the other. The Pythagorean theorem states that if the minimum of the zero is equal to the maximum of the maximum of the maximum of the minimum of one percent, the minimum of the minimum of a",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 78,
+      "split": "general",
+      "category": "Math & Logic",
+      "prompt": "The area of a circle with radius r is calculated using the formula",
+      "response": "for the length of a circle.\nAnswer: (1) The angle of a square in a circle is obtained by dividing the diameter of a circle by the distance of a circle. If the center of an object is 2%",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 79,
+      "split": "general",
+      "category": "Math & Logic",
+      "prompt": "If a train travels at a constant speed of 60 miles per hour for 3 hours, it travels",
+      "response": "faster than the speed of sound. The speed of sound is about 10 times greater than that of the train traveling at 50 miles per hour, and the speed of sound is twice as high as the speed of sound, which is why you might",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 80,
+      "split": "general",
+      "category": "Math & Logic",
+      "prompt": "Probability is a branch of mathematics that measures the likelihood of",
+      "response": "a situation. It is a process in which data is collected and transmitted, then analyzed.\nThe term \"condition\" refers to a condition or response that can be followed by a reaction to an action. In terms of an argument,",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 81,
+      "split": "general",
+      "category": "Technology & Computing",
+      "prompt": "A computer's central processing unit (CPU) is responsible for",
+      "response": "measuring the speed of a system. It also has a special set of functions called \"starting\" data, or \"spectrum\" data. A computer's primary function in an data setting is to ensure that all systems and processes",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 82,
+      "split": "general",
+      "category": "Technology & Computing",
+      "prompt": "The Internet connects billions of devices worldwide using standard protocols such as",
+      "response": "Facebook, Twitter, and YouTube. It is a large network that allows users to access the same data by sharing their personal information on social media.\nThis network uses the Internet to create web pages for the user and other devices. The Internet",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 83,
+      "split": "general",
+      "category": "Technology & Computing",
+      "prompt": "Renewable energy sources such as solar panels and wind turbines generate electricity without",
+      "response": "further disruptive power lines.\nThe demand for renewable energy has been rising rapidly since the mid-1990s, when the first fossil fuel projects were launched in the United States in 2000. The idea of a \u201cgreen\u201d solar energy",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 84,
+      "split": "general",
+      "category": "Technology & Computing",
+      "prompt": "An artificial neural network learns patterns from data by adjusting",
+      "response": "the time it takes for each of these patterns to be a unique and useful feature. The use of the concept of artificial neural networks is one of the most interesting aspects of artificial intelligence, which has been proposed as a new category of AI.",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 85,
+      "split": "general",
+      "category": "Technology & Computing",
+      "prompt": "Electricity flows through a closed circuit when electrons move from",
+      "response": "one phase to another\nLight in the form of energy flowing through a\nTypically a single wave travels\nCreate a photon in an\nexclusive fashion with the same effect as an\nThe photons and electrons",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 86,
+      "split": "general",
+      "category": "Literature & Culture",
+      "prompt": "William Shakespeare was an English playwright and poet best known for plays such as",
+      "response": "The Finger of the Sea. He was a man of nobility, and by 1640 he was also one of the many characters of his life during the French Revolution.\nHis plays, like the Tudors, were the",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 87,
+      "split": "general",
+      "category": "Literature & Culture",
+      "prompt": "During the Renaissance in Italy, artists like Leonardo da Vinci and Michelangelo",
+      "response": "were fascinated with the artistic world of the ancient Greek world. In the Middle Ages, the art of painting was transformed from an architectural dimension to aesthetics.\nIn the Middle Ages, art was not quite as familiar as it is",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 88,
+      "split": "general",
+      "category": "Literature & Culture",
+      "prompt": "Classical music in the Baroque and Classical periods featured composers such as",
+      "response": "Homer, Domenico, Duchy of Alexandria, and the Vatican. The present-day music was not originally intended for the public at large, but it is the largest classical music ever recorded.\nThe most",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 89,
+      "split": "general",
+      "category": "Literature & Culture",
+      "prompt": "A metaphor is a figure of speech in literature that",
+      "response": "is often described as the personification of words or phrases. A verse has a distinct meaning on the subject, and not the whole meaning being the same.\nBurn a poem like this:\n\u201cI have found this that is so",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 90,
+      "split": "general",
+      "category": "Literature & Culture",
+      "prompt": "Ancient Greek philosophy, led by thinkers such as Socrates, Plato, and Aristotle,",
+      "response": "has been criticized for being a mere mischief. The idea of the ancient Greeks to be a sinners is that they are not good enough but merely to go on to their own destiny.\nThe Bible was developed with the",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 91,
+      "split": "general",
+      "category": "Commonsense",
+      "prompt": "If you leave an ice cube on a kitchen counter on a hot summer day, it will",
+      "response": "be cool enough to melt the ice. When it is cold, it will melt for several hours and then melt through the ice. The ice will melt and melt again until it will melt. Once the ice reaches the ice in its atmosphere,",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 92,
+      "split": "general",
+      "category": "Commonsense",
+      "prompt": "Regular physical exercise and a balanced diet help people maintain",
+      "response": "a healthy lifestyle.\nWhat is the role of exercise in human health? It may be linked to a variety of health conditions, including cancer, diabetes, heart disease, and other medical problems. These include cardiovascular disease, diabetes mellitus",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 93,
+      "split": "general",
+      "category": "Commonsense",
+      "prompt": "When dark clouds gather and thunder rumbles in the distance, people usually",
+      "response": "watch them as a sign of fear.\nWhat is the color of sunshine? How do you feel when light shines? What would it be like if you knew that it was dark and dark?\nHow do you have blue",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 94,
+      "split": "general",
+      "category": "Commonsense",
+      "prompt": "Reading books regularly improves a student's vocabulary and",
+      "response": "vocabulary, so it can help in making the learning more fun.\nA reading book is one that helps students with basic literacy skills improve their overall development of the child. A reading book may be more helpful in reducing problems than reading books.",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 95,
+      "split": "general",
+      "category": "Commonsense",
+      "prompt": "Washing your hands with soap and warm water before eating is important because",
+      "response": "it helps to protect you from the harmful effects of these toxins.\nThis is not only a risk to health but also one that\u2019s why we use it for our bodies. The good news is that using a clean hand sanitizer",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 96,
+      "split": "general",
+      "category": "Direct Q&A",
+      "prompt": "Question: Why is the sky blue during a clear day?\nAnswer:",
+      "response": "God created the earth as a symbol.\nAnswer: God created man on earth, and God made him.\nAnswer: God created man in his own way and made him life.\nAnswer: God created man in his",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 97,
+      "split": "general",
+      "category": "Direct Q&A",
+      "prompt": "Question: What is the main difference between mammals and reptiles?\nAnswer:",
+      "response": "It is not a species. If animals are in your home, you might be able to find a particular animal with their own unique name.\nAbsent a dog in your home and use it for food. This is what they would",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 98,
+      "split": "general",
+      "category": "Direct Q&A",
+      "prompt": "Question: How do airplanes stay in the air?\nAnswer:",
+      "response": "Airplanes are not airplanes. They can be seen as a symbol of war and other warheads.\nWhat is the difference between airplanes and airplanes?\nThe airplane is a semi-solid",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 99,
+      "split": "general",
+      "category": "Direct Q&A",
+      "prompt": "Question: Why do seasons change throughout the year?\nAnswer:",
+      "response": "What type of weather does a weather event affect the seasons?\nA. We look at what types of weather are present in the season, and see how many times we spend the day in the year.\nB. The night sky is",
+      "ground_truth": null,
+      "gen_tokens": 48
+    },
+    {
+      "q_num": 100,
+      "split": "general",
+      "category": "Direct Q&A",
+      "prompt": "Question: What causes the ocean tides on Earth?\nAnswer:",
+      "response": "The ocean is not a system of processes that are dependent on the environment. It does not have any direct influence on the ecosystem.\nAnalysis of the impacts of climate change on organisms are discussed as well as the impact of climate change",
+      "ground_truth": null,
+      "gen_tokens": 48
+    }
+  ]
+}
