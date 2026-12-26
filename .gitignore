@@ -1,0 +1,28 @@
+# Virtual environments & Python caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Datasets, model weights, checkpoints, and live training logs
+data/
+runs/
+models/
+*.pt
+*.pt.tmp
+*.pth
+*.safetensors
+*.bin
+*.bin.tmp
+*.log
+*.jsonl
+
+# Local scratch & historical reference repos
+previous tries/
+.DS_Store
+*.swp
+*.tmp
