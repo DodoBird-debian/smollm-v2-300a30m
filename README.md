@@ -157,12 +157,32 @@ cp tokenizer/tokenizer.json data/fineweb_edu_16k/tokenizer.json
 
 ---
 
+## Separate 50M Dense Comparison (`0 → 100M` Tokens)
+
+To benchmark **`SmolLM-v2-300A30M`** against an ordinary dense Transformer under identical data, depth (`40L`), width (`d=256`), and hardware (`GTX 1660 Ti` FP32), this repository also includes a **completely independent, conventional 50M dense Llama-3 baseline** in [`llama3_50m_baseline/`](llama3_50m_baseline/) (zero imports from `smollm2`; zero MoE, PLE, Engram, looping, mHC, SWA, or KV compression).
+
+| Model | Total / Active Non-Emb Params | Val @ `50M` tok | Val @ `100M` tok (`16K / 32K`) | Prefill (`960`) / TG | Checkpoint Release |
+|---|---:|---:|---:|---:|---|
+| **SmolLM-v2-300A30M (Main)** | `299.2M` / **`27.6M`** | **`4.5043` (`90.41`)** | **`4.1118` (`61.05`)** / — | `4,368` / **`104.1 tok/s`** *(CUDA Graph)* | [`v0.2-233m`](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/v0.2-233m) |
+| **Separate 50M Dense 40L** | `50.35M` / `42.0M` | `4.7673` (`117.60`) | `4.2924` (`73.14`) / `4.2819` (`72.38`) | **`13,648`** / `38.9 tok/s` *(Eager)* | [`baseline-50m-100m`](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/baseline-50m-100m) |
+
+<p align="center">
+  <img src="assets/09_dense_50m_vs_smollm2_100m.png" alt="Separate 50M Dense 40L Comparison vs SmolLM-v2-300A30M" width="100%"/>
+</p>
+
+- **Full comparison & replication guide:** [docs/DENSE_50M_COMPARISON.md](docs/DENSE_50M_COMPARISON.md) | [llama3_50m_baseline/README.md](llama3_50m_baseline/README.md)
+- **Download the `100M` comparison checkpoint:** `./llama3_50m_baseline/download_checkpoint.sh --weights` (`192 MB`) or `--full` (`577 MB`)
+- **100-question evaluation @ `100M`:** [docs/EVAL_DENSE_50M_100M_100Q.md](docs/EVAL_DENSE_50M_100M_100Q.md) | [docs/results_dense_50m_100m.json](docs/results_dense_50m_100m.json)
+
+---
+
 ## Reports, Evaluations & Artifacts
 
 - [Engineering & Scaling Improvements Report (`v1 → v2`, `50M → 232.5M`)](docs/IMPROVEMENTS_REPORT.md)
+- [Separate 50M Dense Comparison (`Llama-3 40L` vs. `SmolLM-v2-300A30M`, `0 → 100M`)](docs/DENSE_50M_COMPARISON.md)
 - [100-Question Head-to-Head Comparison: `188.6M` vs. `232.5M`](docs/EVAL_233M_VS_188M_100Q.md)
-- [100-Question Eval @ `188.6M`](docs/EVAL_188M_100Q.md)
-- Machine-readable JSON results: [docs/results_188m.json](docs/results_188m.json) | [docs/results_233m.json](docs/results_233m.json)
+- [100-Question Eval @ `188.6M`](docs/EVAL_188M_100Q.md) | [50M Dense 100-Question Eval @ `100M`](docs/EVAL_DENSE_50M_100M_100Q.md)
+- Machine-readable JSON results: [docs/results_188m.json](docs/results_188m.json) | [docs/results_233m.json](docs/results_233m.json) | [docs/results_dense_50m_100m.json](docs/results_dense_50m_100m.json)
 - Frozen `16,384` English BPE tokenizer: [tokenizer/tokenizer.json](tokenizer/tokenizer.json)
-- Frozen model config: [configs/smollm2_300m.json](configs/smollm2_300m.json)
-- Pretrained checkpoints & full training logs: [Release `v0.2-233m`](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/v0.2-233m)
+- Frozen model configs: [configs/smollm2_300m.json](configs/smollm2_300m.json) | [llama3_50m_baseline/config_50m.json](llama3_50m_baseline/config_50m.json)
+- Pretrained checkpoints & training logs: [Release `v0.2-233m`](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/v0.2-233m) | [Release `baseline-50m-100m`](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/baseline-50m-100m)
