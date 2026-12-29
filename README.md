@@ -10,7 +10,7 @@
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![PyTorch 2.6](https://img.shields.io/badge/PyTorch-2.6%20%2B%20Triton-EE4C2C?logo=pytorch&logoColor=white)](pyproject.toml)
 [![Hardware](https://img.shields.io/badge/GPU-GTX%201660%20Ti%20(6%20GiB)-76B900?logo=nvidia&logoColor=white)](#gtx-1660-ti-systems-engineering)
-[![Checkpoint](https://img.shields.io/badge/Release-v0.2--233m%20(PPL%2039.08)-0ea5e9)](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/v0.2-233m)
+[![Checkpoint](https://img.shields.io/badge/Release-v0.3--450m%20(PPL%2030.67)-0ea5e9)](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/v0.3-450m)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 </div>
@@ -20,12 +20,12 @@
 ## Highlights
 
 - **10.8× Parameter Sparsity (`299.17M` Total → `27.58M` Active Non-Emb / Token):** Combines a `99.91M` DeepSeek V4.1 Flash Causal Encoder–Decoder backbone with `98.41M` Gemma-4 style per-layer unigram embeddings (PLE) and `100.86M` DeepSeek Engram hashed 2/3/4-gram memory tables.
-- **48 Effective Layers at Zero Extra Global KV Cost:** Decoder Groups 1 & 3 (`L21–24`, `L29–32`) execute `R=2` recurrent passes over Layer 20's frozen Global KV cache with learned `loop_step_emb` and `1/sqrt(R)` residual scaling — Pass 2 dynamically re-indexes **79.5% (L21)** and **71.0% (L29)** of tokens to new global blocks, and its held-out loss gain **doubled** from `50M → 232.5M` (`+0.0225 → +0.0448 nats`).
-- **100% In-VRAM Pure FP32 Training Inside 6 GiB (Zero CPU Offload):** Uses a custom GPU `SparseInt8AdamW` (`int8` `m` + `uint8` `sqrt(v)` + FP32 per-row scales + `int32` per-row step counters) to fit all 299.2M weights, optimizer states, and activations in **`~5.0 GiB`** at **`~1,665–1,700 tok/s`** with **0 NaNs** and **0 skipped steps** across `7,097` updates.
-- **Fast Triton + CUDA-Graphed Inference:** [`FastInferenceEngine`](src/smollm2/fast_inference.py) achieves **`104–119 tok/s`** single-stream decode, **`4,368–5,270 tok/s`** prefill (`len=960`), **`1.65–1.66 GiB`** VRAM, and **`1.81e-5`** FP32 parity against eager forward.
-- **Fully Reproducible Checkpoint & One-Command Pause/Resume:** Download either the standalone `1.20 GB` FP32 inference weights or the full `2.50 GB` resumable training checkpoint (weights + dense AdamW + `SparseInt8AdamW` + cursor + RNG) from [Release `v0.2-233m`](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/v0.2-233m) via [`scripts/download_checkpoint.sh`](scripts/download_checkpoint.sh).
+- **48 Effective Layers at Zero Extra Global KV Cost:** Decoder Groups 1 & 3 (`L21–24`, `L29–32`) execute `R=2` recurrent passes over Layer 20's frozen Global KV cache with learned `loop_step_emb` and `1/sqrt(R)` residual scaling — Pass 2 dynamically re-indexes **87.0% (L21)** and **87.4% (L29)** of tokens to new global blocks, and its held-out loss gain **nearly tripled** from `50M → 450M` (`+0.0225 → +0.0647 nats` / `+2.05 PPL`).
+- **100% In-VRAM Pure FP32 Training Inside 6 GiB (Zero CPU Offload):** Uses a custom GPU `SparseInt8AdamW` (`int8` `m` + `uint8` `sqrt(v)` + FP32 per-row scales + `int32` per-row step counters) to fit all 299.2M weights, optimizer states, and activations in **`~5.0 GiB`** at **`~1,665–1,718 tok/s`** with **0 NaNs** and **0 skipped steps** across `13,734` updates (`80.34` compute hours).
+- **Fast Triton + CUDA-Graphed Inference:** [`FastInferenceEngine`](src/smollm2/fast_inference.py) achieves **`100–119 tok/s`** single-stream decode, **`4,192–5,270 tok/s`** prefill (`len=960`), **`1.67–1.69 GiB`** VRAM, and **`2.10e-5`** FP32 parity against eager forward.
+- **Fully Reproducible Checkpoint & One-Command Pause/Resume:** Download either the standalone `1.20 GB` FP32 inference weights or the full `2.50 GB` resumable training checkpoint (weights + dense AdamW + `SparseInt8AdamW` + cursor + RNG) from [Release `v0.3-450m`](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/v0.3-450m) via [`scripts/download_checkpoint.sh`](scripts/download_checkpoint.sh).
 
-> **Current Checkpoint (`v0.2-233m`):** Cleanly paused at **`step 7,097`** (**`232,536,640` / `1B` tokens**, `38.58` compute hours, **32K Held-Out Val NLL `3.6656` / PPL `39.08`**). See [docs/IMPROVEMENTS_REPORT.md](docs/IMPROVEMENTS_REPORT.md) and the exact 100-question head-to-head comparison [docs/EVAL_233M_VS_188M_100Q.md](docs/EVAL_233M_VS_188M_100Q.md).
+> **Current Checkpoint (`v0.3-450m`):** Cleanly paused at **`step 13,734`** (**exact `450,000,000` / `1B` tokens**, `80.34` compute hours, **Held-Out Val NLL `3.4233` / PPL `30.67`**). See [docs/IMPROVEMENTS_REPORT.md](docs/IMPROVEMENTS_REPORT.md) and the exact 100-question head-to-head comparisons [docs/EVAL_450M_VS_300M_100Q.md](docs/EVAL_450M_VS_300M_100Q.md) & [docs/EVAL_375M_VS_200M_100Q.md](docs/EVAL_375M_VS_200M_100Q.md).
 
 ---
 
@@ -63,7 +63,7 @@ flowchart LR
 
 ---
 
-## Pretraining Progression (`0 → 232.5M / 1B` Tokens)
+## Pretraining Progression (`0 → 450M / 1B` Tokens)
 
 Single-epoch pretraining on **1,000,000,000 fresh English FineWeb-Edu tokens** (`sample-10BT`, strict `<bos> doc <eos>` framing, `targets[ids == eos] = -100`, strict EOS document-boundary masking across SWA, ratio-2/ratio-1 Global KV, Engram hashing, and Engram Conv1D).
 
@@ -72,14 +72,21 @@ Single-epoch pretraining on **1,000,000,000 fresh English FineWeb-Edu tokens** (
 | `50M` Pilot (32K val) | `1,526` | `4.5084` | `90.77` | `+0.5106` | `+1.6102` | `+0.0225` | `0 / 640` |
 | `100M` Milestone (16K val) | `3,052` | `4.1118` | `61.05` | `+0.5160` | `+1.7259` | — | `0 / 640` |
 | `150M` Milestone (16K val) | `4,578` | `3.8893` | `48.88` | `+0.4768` | `+1.7938` | — | `0 / 640` |
-| `175M` Milestone (16K val) | `5,341` | `3.8243` | `45.80` | `+0.4739` | `+1.8494` | — | `0 / 640` |
 | `188.6M` Audit (32K val) | `5,755` | `3.7791` | `43.77` | `+0.4629` | `+1.7577` | `+0.0425` | `0 / 640` |
-| `200M` Milestone (16K val) | `6,104` | `3.7592` | `42.91` | `+0.4459` | `+1.8027` | — | `0 / 640` |
-| `225M` Milestone (16K val) | `6,867` | `3.6832` | `39.77` | `+0.4278` | `+1.6908` | — | `0 / 640` |
-| **`232.5M` Release (32K val)** | **`7,097`** | **`3.6656`** | **`39.08`** | **`+0.4388`** | **`+1.6890`** | **`+0.0448`** | **`0 / 640`** |
+| `200M` Milestone (32K val) | `6,104` | `3.7552` | `42.74` | `+0.4635` | `+1.7945` | `+0.0439` | `0 / 640` |
+| `232.5M` Release (32K val) | `7,097` | `3.6656` | `39.08` | `+0.4388` | `+1.6890` | `+0.0448` | `0 / 640` |
+| `250M` Milestone (16K val) | `7,630` | `3.6418` | `38.16` | — | — | — | `0 / 640` |
+| `275M` Milestone (16K val) | `8,393` | `3.5929` | `36.34` | — | — | — | `0 / 640` |
+| `300M` Milestone (32K val) | `9,156` | `3.5620` | `35.23` | `+0.4326` | `+1.6021` | `+0.0509` | `0 / 640` |
+| `325M` Milestone (16K val) | `9,919` | `3.5448` | `34.63` | — | — | — | `0 / 640` |
+| `350M` Milestone (16K val) | `10,682` | `3.5088` | `33.41` | — | — | — | `0 / 640` |
+| `375M` Milestone (32K val) | `11,445` | `3.4753` | `32.31` | `+0.4610` | `+1.5230` | `+0.0561` | `0 / 640` |
+| `400M` Milestone (16K val) | `12,208` | `3.4678` | `32.07` | — | — | — | `0 / 640` |
+| `425M` Milestone (16K val) | `12,971` | `3.4497` | `31.49` | — | — | — | `0 / 640` |
+| **`450M` Release (32K / 16K val)** | **`13,734`** | **`3.4234` / `3.4233`** | **`30.67`** | **`+0.4394`** | **`+1.5136`** | **`+0.0647`** | **`0 / 640`** |
 
-Power-law fit across 46 held-out validation checkpoints (`5M → 230M`):  
-$L(D) = 2.77 + 8.46 \cdot D^{-0.40}$ — projecting **PPL `~37.0` @ `300M`**, **`~31.6` @ `500M`**, and **`~26.7` @ `1B`**.
+Power-law fit across 90 held-out validation checkpoints (`5M → 450M`):  
+$L(D) = 2.55 + 8.28 \cdot D^{-0.37}$ — projecting **PPL `30.0` @ `500M`** and **PPL `24.8` @ `1B`**.
 
 <p align="center">
   <img src="assets/01_loss_and_scaling_law.png" alt="Live Loss Curve and Power-Law Scaling Fit" width="100%"/>
@@ -126,20 +133,20 @@ uv sync --python 3.12
 .venv/bin/pytest -v
 ```
 
-### 2. Download the `232.5M` Checkpoint (`v0.2-233m`) & Run Inference
+### 2. Download the `450M` Checkpoint (`v0.3-450m`) & Run Inference
 ```bash
 # Download 1.20 GB standalone FP32 weights + verify SHA256
 ./scripts/download_checkpoint.sh --weights
 
-# Generate text at 104–119 tok/s (CUDA Graph, ~1.66 GiB VRAM)
+# Generate text at 100–119 tok/s (CUDA Graph, ~1.68 GiB VRAM)
 .venv/bin/python scripts/sample.py \
-  --checkpoint runs/smollm2_300m/smollm2_300m_233m_weights_fp32.pt \
+  --checkpoint runs/smollm2_300m/smollm2_300m_450m_weights_fp32.pt \
   --tokenizer tokenizer/tokenizer.json \
   --prompt "Vaccines protect the human body against infectious diseases by" \
   --new-tokens 64 --temperature 0.65 --top-k 40
 ```
 
-### 3. Reproduce Dataset & Resume Training From Exact `step 7,097` (`232.54M → 1B`)
+### 3. Reproduce Dataset & Resume Training From Exact `step 13,734` (`450M → 1B`)
 ```bash
 # Step A: Copy frozen tokenizer & pack the exact deterministic FineWeb-Edu seed=1337 1B dataset
 mkdir -p data/fineweb_edu_16k
@@ -163,7 +170,7 @@ To benchmark **`SmolLM-v2-300A30M`** against an ordinary dense Transformer under
 
 | Model | Total / Active Non-Emb Params | Val @ `50M` tok | Val @ `100M` tok (`16K / 32K`) | Prefill (`960`) / TG | Checkpoint Release |
 |---|---:|---:|---:|---:|---|
-| **SmolLM-v2-300A30M (Main)** | `299.2M` / **`27.6M`** | **`4.5043` (`90.41`)** | **`4.1118` (`61.05`)** / — | `4,368` / **`104.1 tok/s`** *(CUDA Graph)* | [`v0.2-233m`](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/v0.2-233m) |
+| **SmolLM-v2-300A30M (Main)** | `299.2M` / **`27.6M`** | **`4.5043` (`90.41`)** | **`4.1118` (`61.05`)** / — | `4,368` / **`104.1 tok/s`** *(CUDA Graph)* | [`v0.3-450m`](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/v0.3-450m) |
 | **Separate 50M Dense 40L** | `50.35M` / `42.0M` | `4.7673` (`117.60`) | `4.2924` (`73.14`) / `4.2819` (`72.38`) | **`13,648`** / `38.9 tok/s` *(Eager)* | [`baseline-50m-100m`](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/baseline-50m-100m) |
 
 <p align="center">
@@ -178,11 +185,14 @@ To benchmark **`SmolLM-v2-300A30M`** against an ordinary dense Transformer under
 
 ## Reports, Evaluations & Artifacts
 
-- [Engineering & Scaling Improvements Report (`v1 → v2`, `50M → 232.5M`)](docs/IMPROVEMENTS_REPORT.md)
+- [Engineering & Scaling Improvements Report (`v1 → v2`, `50M → 450M`)](docs/IMPROVEMENTS_REPORT.md)
 - [Separate 50M Dense Comparison (`Llama-3 40L` vs. `SmolLM-v2-300A30M`, `0 → 100M`)](docs/DENSE_50M_COMPARISON.md)
-- [100-Question Head-to-Head Comparison: `188.6M` vs. `232.5M`](docs/EVAL_233M_VS_188M_100Q.md)
-- [100-Question Eval @ `188.6M`](docs/EVAL_188M_100Q.md) | [50M Dense 100-Question Eval @ `100M`](docs/EVAL_DENSE_50M_100M_100Q.md)
-- Machine-readable JSON results: [docs/results_188m.json](docs/results_188m.json) | [docs/results_233m.json](docs/results_233m.json) | [docs/results_dense_50m_100m.json](docs/results_dense_50m_100m.json)
+- **100-Question Head-to-Head Comparisons:**
+  - [`300M` vs. `450M`](docs/EVAL_450M_VS_300M_100Q.md)
+  - [`200M` vs. `375M`](docs/EVAL_375M_VS_200M_100Q.md)
+  - [`188.6M` vs. `232.5M`](docs/EVAL_233M_VS_188M_100Q.md)
+  - [`188.6M` Baseline](docs/EVAL_188M_100Q.md) | [50M Dense @ `100M`](docs/EVAL_DENSE_50M_100M_100Q.md)
+- **Machine-readable JSON results:** [188M](docs/results_188m.json) | [200M](docs/results_200m.json) | [233M](docs/results_233m.json) | [300M](docs/results_300m.json) | [375M](docs/results_375m.json) | [450M](docs/results_450m.json) | [50M Dense @ 100M](docs/results_dense_50m_100m.json)
 - Frozen `16,384` English BPE tokenizer: [tokenizer/tokenizer.json](tokenizer/tokenizer.json)
 - Frozen model configs: [configs/smollm2_300m.json](configs/smollm2_300m.json) | [llama3_50m_baseline/config_50m.json](llama3_50m_baseline/config_50m.json)
-- Pretrained checkpoints & training logs: [Release `v0.2-233m`](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/v0.2-233m) | [Release `baseline-50m-100m`](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/baseline-50m-100m)
+- Pretrained checkpoints & training logs: [Release `v0.3-450m` (Latest)](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/v0.3-450m) | [Release `v0.2-233m`](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/v0.2-233m) | [Release `baseline-50m-100m`](https://github.com/DodoBird-debian/smollm-v2-300a30m/releases/tag/baseline-50m-100m)
